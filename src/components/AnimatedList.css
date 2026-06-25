@@ -1,0 +1,44 @@
+.scroll-list-container {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-list {
+  max-height: 900px;
+  overflow-y: visible; /* We want the accordion lists to be naturally visible and scroll within the page */
+  padding: 4px 0;
+}
+
+/* Hide scrollbar when disabled or for page level */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.top-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(to bottom, #050505, transparent);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 20;
+}
+
+.bottom-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40px;
+  background: linear-gradient(to top, #050505, transparent);
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 20;
+}

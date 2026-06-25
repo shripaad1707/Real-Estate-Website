@@ -1,0 +1,6 @@
+{
+  "name": "Walen Residence",
+  "description": "An elegant, wellness-focused luxury residential development landing page featuring residences, premium amenities, interactive galleries, and concierge scheduling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

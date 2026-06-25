@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 300;
+  src: local('Cormorant Garamond'), local('CormorantGaramond'), url('/fonts/CormorantGaramond-Italic.woff2') format('woff2');
+}
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Cormorant Garamond", serif;
+  --font-luxury: "Prata", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  
+  --color-bronze: #B08D57;
+  --color-gold: #D4B483;
+  --color-sand: #C7B299;
+  --color-ivory: #F5F3EE;
+  --color-secondary-surface: #0D0D0D;
+  --color-card-surface: #111111;
+}
+
+@utility text-stroke {
+  -webkit-text-stroke: 1.5px currentColor;
+  color: transparent;
+}
+
+@utility text-stroke-thin {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+  color: transparent;
+}
+
+@layer utilities {
+  /* Smooth scrolling with Lenis compatibility */
+  html {
+    scroll-behavior: smooth;
+    background-color: #050505;
+  }
+
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.35);
+  }
+
+  /* Keyframe Animations */
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleUp {
+    from {
+      opacity: 0.95;
+      transform: scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes spinSlow {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes subtleZoom {
+    0% {
+      transform: scale(1.02);
+    }
+    50% {
+      transform: scale(1.06);
+    }
+    100% {
+      transform: scale(1.02);
+    }
+  }
+
+  @keyframes floatSlow1 {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(0.15deg);
+    }
+  }
+
+  @keyframes floatSlow2 {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(-0.1deg);
+    }
+  }
+
+  @keyframes floatSlow3 {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(0.05deg);
+    }
+  }
+
+  /* Animation Utilities */
+  .animate-fadeIn {
+    animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-scaleUp {
+    animation: scaleUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .animate-spin-slow {
+    animation: spinSlow 20s linear infinite;
+  }
+
+  .animate-subtle-zoom {
+    animation: subtleZoom 45s ease-in-out infinite;
+  }
+
+  .animate-float-1 {
+    animation: floatSlow1 12s ease-in-out infinite;
+  }
+
+  .animate-float-2 {
+    animation: floatSlow2 14s ease-in-out infinite;
+    animation-delay: 2s;
+    animation-fill-mode: both;
+  }
+
+  .animate-float-3 {
+    animation: floatSlow3 16s ease-in-out infinite;
+    animation-delay: 4.5s;
+    animation-fill-mode: both;
+  }
+
+  /* Custom Cinematic Intro Utilities */
+  .bg-radial-gradient-ambient {
+    background: radial-gradient(circle at 60% 40%, rgba(176, 141, 87, 0.12) 0%, rgba(5, 5, 5, 0) 65%);
+  }
+
+  @keyframes pulseSlow {
+    0%, 100% { opacity: 0.35; transform: scale(1); }
+    50% { opacity: 0.65; transform: scale(1.05); }
+  }
+
+  .animate-pulse-slow {
+    animation: pulseSlow 8s ease-in-out infinite;
+  }
+
+  @keyframes fluidReflection {
+    0% {
+      background-position: 0% 50%;
+      transform: translateY(0) scaleY(1) skewX(-2deg);
+    }
+    50% {
+      background-position: 100% 50%;
+      transform: translateY(-4px) scaleY(1.03) skewX(2deg);
+    }
+    100% {
+      background-position: 0% 50%;
+      transform: translateY(0) scaleY(1) skewX(-2deg);
+    }
+  }
+
+  .fluid-pool-reflection {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(176, 141, 87, 0.08) 25%,
+      rgba(255, 255, 255, 0.03) 50%,
+      rgba(176, 141, 87, 0.08) 75%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 200%;
+    animation: fluidReflection 10s ease-in-out infinite;
+    filter: blur(12px);
+  }
+}

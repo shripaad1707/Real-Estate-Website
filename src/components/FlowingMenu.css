@@ -1,0 +1,230 @@
+.menu-wrap {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  background: transparent !important;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+
+.menu__item {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.08); /* Sophisticated subtle dividing line */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(5, 5, 5, 0.25);
+  transition: background-color 0.4s ease;
+  min-height: 110px;
+}
+
+@media (min-width: 768px) {
+  .menu__item {
+    min-height: 165px;
+  }
+}
+
+.menu__item:hover {
+  background: rgba(10, 10, 10, 0.15);
+}
+
+.menu__item:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.menu__item-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: inherit;
+  position: relative;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: normal;
+  padding: 2.2rem 1.5rem;
+  z-index: 5;
+}
+
+@media (min-width: 768px) {
+  .menu__item-link {
+    padding: 3rem 3rem;
+  }
+}
+
+.menu__item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+}
+
+@media (min-width: 1024px) {
+  .menu__item-content {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+
+.menu__item-title-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .menu__item-title-section {
+    gap: 1.5rem;
+  }
+}
+
+.menu__item-tag {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: #D4B483; /* Unified premium gold accent */
+  text-transform: uppercase;
+  background: rgba(212, 180, 131, 0.08);
+  padding: 0.25rem 0.6rem;
+  border: 1px solid rgba(212, 180, 131, 0.2);
+}
+
+.menu__item-text {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffffff;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+}
+
+@media (min-width: 768px) {
+  .menu__item-text {
+    font-size: 1.4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu__item-text {
+    font-size: 1.6rem;
+  }
+}
+
+.menu__item:hover .menu__item-text {
+  color: #ffffff;
+  transform: translateX(10px);
+}
+
+.menu__item-description {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 400;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.65);
+  max-w: 24rem;
+  margin: 0.5rem 0 0 0;
+  transition: color 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 1024px) {
+  .menu__item-description {
+    font-size: 0.85rem;
+    max-w: 32rem;
+    margin: 0;
+    text-align: right;
+  }
+}
+
+.menu__item:hover .menu__item-description {
+  color: rgba(255, 255, 255, 0.9);
+  transform: translateX(-5px);
+}
+
+.marquee {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: translate3d(0, 101%, 0);
+  z-index: 10;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+}
+
+.marquee__inner-wrap {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee__inner {
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 100%;
+  width: fit-content;
+  will-change: transform;
+}
+
+.marquee__part {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee span {
+  font-family: "Cormorant Garamond", serif;
+  white-space: nowrap;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 1.5rem;
+  letter-spacing: 0.15em;
+  line-height: 1;
+  padding: 0 1vw;
+}
+
+@media (min-width: 768px) {
+  .marquee span {
+    font-size: 1.8rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .marquee span {
+    font-size: 2.2rem;
+  }
+}
+
+.marquee__img {
+  width: 160px;
+  height: 90px;
+  margin: 0 1.5vw;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+@media (min-width: 768px) {
+  .marquee__img {
+    width: 250px;
+    height: 140px;
+    margin: 0 2vw;
+    border-radius: 16px;
+  }
+}
