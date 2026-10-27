@@ -1,20 +1,29 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Walen Residence
 
-# Run and deploy your AI Studio app
+A landing page for a luxury, wellness-focused residential development. It is a concept project, built to show how a premium property launch can look and feel online.
 
-This contains everything you need to run your app locally.
+## What's on the page
 
-View your app in AI Studio: https://ai.studio/apps/082785ec-7f0b-4aac-bb4d-a1b6e4d0f4bb
+- A cinematic intro and a full-screen hero video
+- The residences, with floor-plan style details for each home
+- Amenities and the development's philosophy, told through scroll-driven sections
+- Interactive galleries with parallax images
+- A visit-booking section and a concierge contact panel
+- FAQ
 
-## Run Locally
+## Built with
 
-**Prerequisites:**  Node.js
+React 19, TypeScript, Vite, Tailwind CSS, GSAP, Motion and Lenis smooth scrolling.
 
+## Run it
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+## About
+
+Designed and built by [Shripaad Koduri](https://shripaads-agency.vercel.app). I make websites, web apps and AI automations for brands and real estate teams. More real estate work: [Skyline Villas](https://skylinevillas-puce.vercel.app).
